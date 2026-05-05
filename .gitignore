@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+data/chroma_db/
+data/bm25_index.pkl
+data/paper_ids.pkl
+data/arxiv-metadata-oai-snapshot.json
+data/filtered_ai_ml_papers.csv
+node_modules/
+frontend/dist/
+.env
+*.egg-info/
