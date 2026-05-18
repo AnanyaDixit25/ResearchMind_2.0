@@ -1,24 +1,39 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Virtual environment
+venv/
 
-node_modules
-dist
-dist-ssr
-*.local
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Dataset files (too large for GitHub)
+data/arxiv-metadata-oai-snapshot.json
+data/filtered_ai_ml_papers.csv
+
+# Vector indexes (too large, rebuild from script)
+data/chroma_db/
+data/bm25_index.pkl
+data/paper_ids.pkl
+
+# HuggingFace model cache (downloaded automatically)
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Node modules
+frontend/node_modules/
+frontend/dist/
+
+# Environment files
+.env
+*.env
+
+# OS files
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+
+# VS Code
+.vscode/

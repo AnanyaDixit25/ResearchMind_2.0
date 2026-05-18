@@ -1,16 +1,44 @@
-# React + Vite
+# ResearchMind 🔬
+An AI-powered 5-agent research assistant for exploring 719,818 ArXiv CS/ML papers.
+Runs 100% locally on CPU. No paid APIs.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Agents
+| Agent | What it does |
+|---|---|
+| 🔍 Search & Discovery | Hybrid BM25 + semantic search |
+| 🔬 Literature Agent | Full text fetch + BART summarization |
+| 💡 Hypothesis Agent | Research gaps + KeyBERT + PapersWithCode |
+| ⚗️ Pipeline Agent | Task classification + model recommendations |
+| 💬 Q&A Agent | RoBERTa + Flan-T5 interactive paper QA |
 
-Currently, two official plugins are available:
+## Tech Stack
+Python · FastAPI · PostgreSQL · ChromaDB · React · Tailwind CSS
+BART-large-CNN · MiniLM · RoBERTa-SQuAD2 · Flan-T5-base · KeyBERT
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup
 
-## React Compiler
+### Backend
+```bash
+python -m venv venv
+.\venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+python scripts/setup_db.py
+python -m backend.ingestion.load_kaggle
+python -m backend.ingestion.build_index
+uvicorn backend.main:app --port 8000
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Dataset
+Download [filtered_ai_ml_papers.csv](https://www.kaggle.com/datasets/Cornell-University/arxiv)
+and place it in the `data/` folder before running ingestion.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Models
+All models download automatically on first run via HuggingFace.
+No manual model download needed.
